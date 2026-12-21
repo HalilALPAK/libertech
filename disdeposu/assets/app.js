@@ -180,7 +180,7 @@
           <span class="etiket">${kacis(katHarita[u.kat].ad)}</span>
           <h2 id="detayAd">${kacis(u.ad)}</h2>
           <span data-puan="${u.id}">${yildizHTML(puanBilgi(u.id).ort, puanBilgi(u.id).sayi)}</span>
-          <div class="fiyat">${para(u.fiyat)} <small>/ ${kacis(u.birim)} · KDV dahil</small></div>
+          <div class="fiyat">${para(u.fiyat)} <small>/ ${kacis(u.birim)}</small></div>
           <p class="aciklama">${kacis(u.aciklama)}</p>
           <div class="detay-satin" id="detaySatin"></div>
         </div>
@@ -266,10 +266,8 @@
           <button class="kaldir" data-islem="kaldir" data-id="${id}"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Kaldır</button>
         </div></div>`;
     }).join("");
-    const kdv = tutar - tutar / 1.2;
     alt.innerHTML = `
       <div class="toplam-satir"><span>Ürünler (${adet} adet)</span><span>${para(tutar)}</span></div>
-      <div class="toplam-satir soluk kucuk"><span>İçerdiği KDV (%20)</span><span>${para(kdv)}</span></div>
       <div class="toplam-satir"><span>Kargo</span><span>${tutar >= UCRETSIZ_KARGO_SINIRI ? "Ücretsiz" : para(KARGO_UCRETI)}</span></div>
       <div class="toplam-satir buyuk"><span>Toplam</span><span>${para(tutar + (tutar >= UCRETSIZ_KARGO_SINIRI ? 0 : KARGO_UCRETI))}</span></div>
       ${tutar < UCRETSIZ_KARGO_SINIRI ? `<div class="soluk kucuk">${para(UCRETSIZ_KARGO_SINIRI - tutar)} daha ekleyin, kargo ücretsiz olsun.</div>` : ""}
@@ -310,7 +308,7 @@
       "",
       ...satirlar,
       "",
-      `*Toplam (KDV dahil, kargo ${kargo ? para(kargo) : "ücretsiz"}): ${para(tutar + kargo)}*`,
+      `*Toplam (kargo ${kargo ? para(kargo) : "ücretsiz"}): ${para(tutar + kargo)}*`,
       `Sipariş No: ${no}`,
     ].join("\n");
   }
