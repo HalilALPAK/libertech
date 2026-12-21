@@ -273,7 +273,7 @@
       <div class="toplam-satir"><span>Kargo</span><span>${tutar >= UCRETSIZ_KARGO_SINIRI ? "Ücretsiz" : para(KARGO_UCRETI)}</span></div>
       <div class="toplam-satir buyuk"><span>Toplam</span><span>${para(tutar + (tutar >= UCRETSIZ_KARGO_SINIRI ? 0 : KARGO_UCRETI))}</span></div>
       ${tutar < UCRETSIZ_KARGO_SINIRI ? `<div class="soluk kucuk">${para(UCRETSIZ_KARGO_SINIRI - tutar)} daha ekleyin, kargo ücretsiz olsun.</div>` : ""}
-      <button class="btn btn-wp btn-genis" data-islem="odeme">${WP_IKON} Sepeti Onayla — WhatsApp ile Sipariş Ver</button>
+      <button class="btn btn-wp btn-genis" data-islem="odeme">${WP_IKON}<span class="btn-iki"><b>Sepeti Onayla</b><small>WhatsApp ile sipariş ver</small></span></button>
       <button class="btn btn-sil" data-islem="sepeti-bosalt">Sepeti boşalt</button>`;
   }
   // Sepet onaylanınca: ara form yok, doğrudan WhatsApp hazır mesajla açılır
